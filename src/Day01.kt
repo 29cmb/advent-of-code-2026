@@ -1,21 +1,18 @@
+/**
+ * Objective: Read from `Day01.txt` and find the 3 most common numbers in the set.
+ * Once found, multiply them together.
+ */
 fun main() {
-    fun part1(input: List<String>): Int {
-        return input.size
+    val lines = readInput("Day01")
+    val appearances: HashMap<Int, Int> = hashMapOf()
+
+    lines.forEach { appearances[it.toInt()] = (appearances[it.toInt()] ?: 0) + 1 }
+
+    val sorted = appearances.toList().sortedBy { -it.second }
+    var answer = 1
+    (0..2).forEach {
+        answer *= sorted[it].first
     }
 
-    fun part2(input: List<String>): Int {
-        return input.size
-    }
-
-    // Test if implementation meets criteria from the description, like:
-    check(part1(listOf("test_input")) == 1)
-
-    // Or read a large test input from the `src/Day01_test.txt` file:
-    val testInput = readInput("Day01_test")
-    check(part1(testInput) == 1)
-
-    // Read the input from the `src/Day01.txt` file.
-    val input = readInput("Day01")
-    part1(input).println()
-    part2(input).println()
+    println(answer)
 }
