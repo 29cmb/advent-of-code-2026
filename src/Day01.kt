@@ -3,16 +3,35 @@
  * Once found, multiply them together.
  */
 fun main() {
-    val lines = readInput("Day01")
-    val appearances: HashMap<Int, Int> = hashMapOf()
+    fun getSortedAppearances(selector: (Pair<Int, Int>) -> Int): List<Pair<Int, Int>> {
+        val lines = readInput("Day01")
+        val appearances: HashMap<Int, Int> = hashMapOf()
 
-    lines.forEach { appearances[it.toInt()] = (appearances[it.toInt()] ?: 0) + 1 }
+        lines.forEach { appearances[it.toInt()] = (appearances[it.toInt()] ?: 0) + 1 }
 
-    val sorted = appearances.toList().sortedBy { -it.second }
-    var answer = 1
-    (0..2).forEach {
-        answer *= sorted[it].first
+        return appearances.toList().sortedBy(selector)
     }
 
-    println(answer)
+    fun partOne(): Int {
+        val appearances = getSortedAppearances { -it.second }
+        var answer = 1
+        (0..2).forEach {
+            answer *= appearances[it].first
+        }
+
+        return answer
+    }
+
+    fun partTwo(): Int {
+        val appearances = getSortedAppearances { it.second }
+        var answer = 1
+        (0..2).forEach {
+            answer *= appearances[it].first
+        }
+
+        return answer
+    }
+
+    partOne().println()
+    partTwo().println()
 }
